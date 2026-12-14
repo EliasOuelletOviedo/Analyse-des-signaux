@@ -133,7 +133,7 @@ def plot_density_effect(results: dict[str, dict], nominal: dict[str, float] | No
         j0 = int(np.where(etac == 0)[0][0])
         ax.plot(xic, Gc[:, j0], "-", ms=3, color=color[s], label=case, alpha=0.9)
     ax.set_xlabel(r"$\xi$ (pixels)"); ax.set_ylabel(r"$G(\xi,0)$")
-    ax.set_title("Effet de la densite sur la forme de G", fontsize=16, pad=13)
+    ax.set_title("Effet de la densité sur la forme de G", fontsize=16, pad=13)
     ax.legend(fontsize=13)
     ax.text(-0.16, 1.05, "A", transform=ax.transAxes, fontsize=18, fontweight="bold", va="bottom", ha="right")
 
@@ -208,7 +208,7 @@ def plot_imagesize_effect(results: dict[str, dict], nominal_n_per_BA: float | No
     ax.set_xlabel("Taille de l'image (nb. beam areas)")
     # ax.set_ylabel("Coefficient de variation de g(0,0) (%)")
     ax.set_ylabel(r"CV[$g(0,0)$] [%]")
-    ax.set_title("Precision vs taille d'image", fontsize=16, pad=13)
+    ax.set_title("Précision vs taille d'image", fontsize=16, pad=13)
     # ax.set_xscale("log")
     # ax.set_yscale("log")
     ax.legend(fontsize=11)
@@ -346,7 +346,7 @@ def plot_pixelsize_effect(results: dict[str, dict], nominal_omega_um: float | No
         ax.plot(px, omega_mean, "-", color="lightgray", lw=1.2, zorder=1)
         ax.set_xlabel("Taille du pixel [µm]")
     ax.set_ylabel(r"$\omega_0$ [µm]")
-    ax.set_title("Biais de $\\omega_0$ vs sous-echantillonnage", fontsize=16, pad=13)
+    ax.set_title("Biais de $\\omega_0$ vs sous-échantillonnage", fontsize=16, pad=13)
     ax.legend(fontsize=13)
     ax.text(-0.16, 1.05, "B", transform=ax.transAxes, fontsize=18, fontweight="bold", va="bottom", ha="right")
 
@@ -399,7 +399,7 @@ def plot_schema(psf_omega_um: float = 0.2, pixel_size_um: float = 0.05,
     ax.axvline(-psf_omega_um, color="tab:red", ls="--")
     ax.axhline(np.exp(-2), color="gray", ls=":")
     ax.annotate(r"$\omega_0$", xy=(psf_omega_um, 0.05), color="tab:red")
-    ax.set_xlabel("position (µm)"); ax.set_ylabel("Intensite normalisee")
+    ax.set_xlabel("position (µm)"); ax.set_ylabel("Intensité normalisée")
     ax.set_title(f"PSF gaussienne (profil radial)\n$\\omega_0$ = {psf_omega_um} µm (rayon 1/e$^2$)")
 
     # (b) PSF 2D (beam area) superposee a la grille de pixels
@@ -429,7 +429,7 @@ def plot_schema(psf_omega_um: float = 0.2, pixel_size_um: float = 0.05,
     ax.add_patch(plt.Rectangle((1, 1), 6, 6, fill=False, lw=2, color="tab:blue"))
     ax.add_patch(plt.Rectangle((3, 3), 6, 6, fill=False, lw=2, color="tab:red", ls="--"))
     ax.annotate("Image originale\nI(x,y)", (1.2, 7.3), color="tab:blue", fontsize=9)
-    ax.annotate("Image decalee\nI(x+$\\xi$, y+$\\eta$)", (5.3, 9.3), color="tab:red", fontsize=9)
+    ax.annotate("Image décalée\nI(x+$\\xi$, y+$\\eta$)", (5.3, 9.3), color="tab:red", fontsize=9)
     # zone de recouvrement
     ax.add_patch(plt.Rectangle((3, 3), 4, 4, facecolor="gray", alpha=0.35))
     ax.annotate("pixels\ncommuns\n(recouvrement)", (4.0, 4.6), fontsize=8, ha="center")
@@ -439,7 +439,7 @@ def plot_schema(psf_omega_um: float = 0.2, pixel_size_um: float = 0.05,
     ax.axis("off")
     ax.set_title("Principe de G($\\xi,\\eta$) :\nne moyenner que sur le recouvrement")
 
-    fig.suptitle("Schema des parametres de la simulation ICS", fontsize=13, fontweight="bold")
+    fig.suptitle("Schéma des paramètres de la simulation ICS", fontsize=13, fontweight="bold")
     fig.tight_layout(rect=[0, 0, 1, 0.93])
     if savepath:
         fig.savefig(savepath, bbox_inches="tight")
